@@ -1,0 +1,22 @@
+# ZYW 影视资料库 - Apache 伪静态配置（放置于 dist/ 根目录）
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 阻止访问隐藏文件
+  RewriteRule "(^|/)\.(?!well-known)" - [F]
+
+  # 真实存在的文件或目录直接放行
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 其余路由统一交由 React Router 处理
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>
