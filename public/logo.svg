@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="ZYW 影视资料库">
+  <defs>
+    <linearGradient id="zywBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#33363a"/>
+      <stop offset="1" stop-color="#141517"/>
+    </linearGradient>
+    <linearGradient id="zywPlay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7043"/>
+      <stop offset="1" stop-color="#e23e1c"/>
+    </linearGradient>
+  </defs>
+  <!-- 深色圆角底 -->
+  <rect width="200" height="200" rx="44" fill="url(#zywBg)"/>
+  <!-- 左右胶片孔 -->
+  <g fill="#ffffff" opacity="0.82">
+    <rect x="24" y="50" width="13" height="20" rx="4"/>
+    <rect x="24" y="90" width="13" height="20" rx="4"/>
+    <rect x="24" y="130" width="13" height="20" rx="4"/>
+    <rect x="163" y="50" width="13" height="20" rx="4"/>
+    <rect x="163" y="90" width="13" height="20" rx="4"/>
+    <rect x="163" y="130" width="13" height="20" rx="4"/>
+  </g>
+  <!-- 聚合圆环 -->
+  <circle cx="100" cy="100" r="54" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="5"/>
+  <circle cx="100" cy="100" r="54" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round" stroke-dasharray="150 190" transform="rotate(-90 100 100)"/>
+  <!-- 播放键 -->
+  <path d="M88 72 L136 100 L88 128 Z" fill="url(#zywPlay)"/>
+</svg>

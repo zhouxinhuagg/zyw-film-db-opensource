@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-label="ZYW 影视资料库 完整标识">
+  <defs>
+    <linearGradient id="wmBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#33363a"/>
+      <stop offset="1" stop-color="#141517"/>
+    </linearGradient>
+    <linearGradient id="wmPlay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7043"/>
+      <stop offset="1" stop-color="#e23e1c"/>
+    </linearGradient>
+  </defs>
+  <!-- 图标 -->
+  <rect width="200" height="200" rx="44" fill="url(#wmBg)"/>
+  <g fill="#ffffff" opacity="0.82">
+    <rect x="24" y="50" width="13" height="20" rx="4"/>
+    <rect x="24" y="90" width="13" height="20" rx="4"/>
+    <rect x="24" y="130" width="13" height="20" rx="4"/>
+    <rect x="163" y="50" width="13" height="20" rx="4"/>
+    <rect x="163" y="90" width="13" height="20" rx="4"/>
+    <rect x="163" y="130" width="13" height="20" rx="4"/>
+  </g>
+  <circle cx="100" cy="100" r="54" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="5"/>
+  <circle cx="100" cy="100" r="54" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round" stroke-dasharray="150 190" transform="rotate(-90 100 100)"/>
+  <path d="M88 72 L136 100 L88 128 Z" fill="url(#wmPlay)"/>
+  <!-- 文字 -->
+  <text x="232" y="104" font-family="Arial, Helvetica, sans-serif" font-size="74" font-weight="800" letter-spacing="-3" fill="#262729">ZYW</text>
+  <text x="234" y="146" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="600" letter-spacing="6" fill="#7a8082">影视资料库</text>
+</svg>

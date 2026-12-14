@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /account
+
+Sitemap: https://film.example.com/sitemap.xml
