@@ -1,0 +1,123 @@
+@layer linkraft-base, linkraft-template, linkraft-components, linkraft-utilities;
+@import "./styles/site-base.css" layer(linkraft-template);
+@import "./styles/site-theme.css" layer(linkraft-template);
+
+@layer linkraft-base {
+  *, ::before, ::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: hsl(var(--border, 0 0% 85%));
+  }
+  hr { height: 0; color: inherit; border-top-width: 1px; }
+  a { color: inherit; text-decoration: none; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  button, input, optgroup, select, textarea { font-family: inherit; font-size: 100%; color: inherit; }
+  button:where([class]), input:where([type="button"][class], [type="reset"][class], [type="submit"][class]) {
+    -webkit-appearance: button;
+    background-color: transparent;
+    background-image: none;
+  }
+}
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 195 4% 19.6%;
+  --card: 0 0% 100%;
+  --card-foreground: 195 4% 19.6%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 195 4% 19.6%;
+  --primary: 195 4% 19.6%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 180 2.9% 93.1%;
+  --secondary-foreground: 195 4% 19.6%;
+  --muted: 0 0% 94.5%;
+  --muted-foreground: 200 1.4% 42.2%;
+  --accent: 195 4% 19.6%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 2.4 57.6% 42.5%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 180 1% 80.6%;
+  --input: 180 1% 80.6%;
+  --ring: 195 4% 19.6%;
+  --radius: 0px;
+}
+
+@layer linkraft-components {
+  @tailwind components;
+}
+
+@layer linkraft-utilities {
+  @tailwind utilities;
+}
+
+/* Media skeleton loading reveal */
+@keyframes mwg-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes mwg-media-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mwg-shimmer {
+    animation: mwg-shimmer 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+[data-lk-media-host] {
+  position: relative;
+}
+.lk-media-skeleton {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+  background-color: rgba(20, 20, 18, 0.06);
+  opacity: 1;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lk-media-skeleton[data-media-skeleton="shimmer-dark"] {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+.lk-media-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(105deg, transparent 22%, rgba(255, 255, 255, 0.62) 50%, transparent 78%);
+}
+.lk-media-skeleton[data-media-skeleton="shimmer-dark"]::after {
+  background: linear-gradient(105deg, transparent 22%, rgba(255, 255, 255, 0.075) 50%, transparent 78%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lk-media-skeleton[data-media-skeleton^="shimmer"]::after {
+    animation: mwg-shimmer 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+.lk-media-skeleton[data-media-skeleton="settled"]::after {
+  animation: none;
+  opacity: 0;
+}
+.lk-media-skeleton.is-fading {
+  opacity: 0;
+}
+img[data-lk-media-state="loading"] {
+  opacity: 0 !important;
+}
+img[data-lk-media-state="loaded"] {
+  animation: mwg-media-reveal 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  font-family: "DM Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "DM Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
